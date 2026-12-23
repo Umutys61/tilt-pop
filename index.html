@@ -21,7 +21,8 @@
 </head>
 <body>
 <header class="hud">
-  <span class="pill"><span lang="tr">Yakında Android'de</span><span lang="en">Coming soon to Android</span></span>
+  <button class="btn blue square" type="button" id="menu"><i class="icon" style="--i:url(img/i-back.webp)" aria-hidden="true"></i><span class="sr" lang="tr">Ana menüye dön</span><span class="sr" lang="en">Back to menu</span></button>
+  <span class="pill soon"><span lang="tr">Yakında Android'de</span><span lang="en">Coming soon to Android</span></span>
   <span class="space"></span>
   <button class="btn blue square" type="button" id="sound" aria-pressed="false"><i class="icon" style="--i:url(img/i-sound.webp)" aria-hidden="true"></i><span class="sr" lang="tr">Ses</span><span class="sr" lang="en">Sound</span></button>
   <button class="btn blue square lang-btn" type="button" data-switch><i class="icon" style="--i:url(img/i-globe.webp)" aria-hidden="true"></i><span lang="tr" translate="no">English</span><span lang="en">Türkçe</span></button>
@@ -47,7 +48,7 @@
       <div class="card"><span lang="tr">SKOR</span><span lang="en">SCORE</span><output id="score">0</output></div>
       <div class="card"><span lang="tr">REKOR</span><span lang="en">BEST</span><output id="best">0</output></div>
     </div>
-    <div class="stage"><span class="pill"><span lang="tr">KADEME <span data-stage>1</span></span><span lang="en">STAGE <span data-stage>1</span></span></span><div class="bar"><i id="fill"></i></div></div>
+    <div class="stage"><span class="pill"><span lang="tr">KADEME <span data-stage>1</span></span><span lang="en">STAGE <span data-stage>1</span></span></span><div class="bar"><i id="fill"></i></div><button class="btn" type="button" id="restart"><i class="icon" style="--i:url(img/i-retry.webp)" aria-hidden="true"></i><span class="sr" lang="tr">Yeniden başla</span><span class="sr" lang="en">Restart</span></button></div>
     <div class="board" id="board" tabindex="0" role="application" aria-describedby="keys">
       <div class="cells" id="cells" aria-hidden="true"></div>
       <div class="pieces" id="pieces" aria-hidden="true"></div>
@@ -69,61 +70,61 @@
 
 <dialog id="levels" aria-labelledby="levels-title">
   <h2 class="ribbon" id="levels-title"><span lang="tr">SEVİYELER</span><span lang="en">LEVELS</span></h2>
-  <button class="btn square" type="button" data-close><span aria-hidden="true">×</span><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
+  <button class="btn square" type="button" data-close><i></i><i></i><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
   <div class="body">
     <p lang="tr">25 bölüm, 300 seviye. İlk altı bölüm sana birer yeni şey gösterir, sonra yol zirvelere çıkar.</p><p lang="en">25 chapters, 300 levels. The first six each show you something new, then the path climbs to the summits.</p>
     <ul class="first">
-      <li><img src="img/block0.webp" width="144" height="148" alt="" loading="lazy"><span lang="tr">Başlangıç</span><span lang="en">Getting started</span></li>
-      <li><img src="img/star.webp" width="96" height="96" alt="" loading="lazy"><span lang="tr">Renk hedefi</span><span lang="en">Color goals</span></li>
-      <li><img src="img/gray.webp" width="144" height="148" alt="" loading="lazy"><span lang="tr">Gri blok</span><span lang="en">Gray blocks</span></li>
-      <li><img src="img/bomb1.webp" width="144" height="148" alt="" loading="lazy"><span lang="tr">Bomba</span><span lang="en">Bombs</span></li>
-      <li><img src="img/block4.webp" width="144" height="148" alt="" loading="lazy"><span lang="tr">Beşinci renk</span><span lang="en">Fifth color</span></li>
-      <li><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span lang="tr">Büyük tahta</span><span lang="en">Big board</span></li>
+      <li><img src="img/block0.webp" width="144" height="148" alt="" loading="lazy"><span><b>1</b> <span lang="tr">Başlangıç</span><span lang="en">Getting started</span></span></li>
+      <li><img src="img/star.webp" width="96" height="96" alt="" loading="lazy"><span><b>2</b> <span lang="tr">Renk hedefi</span><span lang="en">Color goals</span></span></li>
+      <li><img src="img/gray.webp" width="144" height="148" alt="" loading="lazy"><span><b>3</b> <span lang="tr">Gri blok</span><span lang="en">Gray blocks</span></span></li>
+      <li><img src="img/bomb1.webp" width="144" height="148" alt="" loading="lazy"><span><b>4</b> <span lang="tr">Bomba</span><span lang="en">Bombs</span></span></li>
+      <li><img src="img/block4.webp" width="144" height="148" alt="" loading="lazy"><span><b>5</b> <span lang="tr">Beşinci renk</span><span lang="en">Fifth color</span></span></li>
+      <li><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>6</b> <span lang="tr">Büyük tahta</span><span lang="en">Big board</span></span></li>
     </ul>
     <ul class="rest">
-      <li><span lang="tr">Nefes molası</span><span lang="en">Breather</span></li>
-      <li><span lang="tr">Taş ocağı</span><span lang="en">The quarry</span></li>
-      <li><span lang="tr">Renk avı</span><span lang="en">Color hunt</span></li>
-      <li><span lang="tr">Fitil</span><span lang="en">Short fuse</span></li>
-      <li><span lang="tr">Büyük temizlik</span><span lang="en">Big cleanup</span></li>
-      <li><span lang="tr">Zirve</span><span lang="en">The summit</span></li>
-      <li><span lang="tr">Bomba atölyesi</span><span lang="en">Bomb workshop</span></li>
-      <li><span lang="tr">Mor dalga</span><span lang="en">Purple wave</span></li>
-      <li><span lang="tr">Kaya bahçesi</span><span lang="en">Rock garden</span></li>
-      <li><span lang="tr">Sade tahta</span><span lang="en">Plain board</span></li>
-      <li><span lang="tr">Renk ustası</span><span lang="en">Color master</span></li>
-      <li><span lang="tr">İkinci zirve</span><span lang="en">Second summit</span></li>
-      <li><span lang="tr">Dar alan</span><span lang="en">Tight space</span></li>
-      <li><span lang="tr">Taş ve renk</span><span lang="en">Stone and color</span></li>
-      <li><span lang="tr">Zincirleme</span><span lang="en">Chain reaction</span></li>
-      <li><span lang="tr">Pırıl pırıl</span><span lang="en">Squeaky clean</span></li>
-      <li><span lang="tr">Taşın kalbi</span><span lang="en">Heart of stone</span></li>
-      <li><span lang="tr">Üçüncü zirve</span><span lang="en">Third summit</span></li>
-      <li><span lang="tr">Bulutların üstü</span><span lang="en">Above the clouds</span></li>
+      <li><b>7</b> <span lang="tr">Nefes molası</span><span lang="en">Breather</span></li>
+      <li><b>8</b> <span lang="tr">Taş ocağı</span><span lang="en">The quarry</span></li>
+      <li><b>9</b> <span lang="tr">Renk avı</span><span lang="en">Color hunt</span></li>
+      <li><b>10</b> <span lang="tr">Fitil</span><span lang="en">Short fuse</span></li>
+      <li><b>11</b> <span lang="tr">Büyük temizlik</span><span lang="en">Big cleanup</span></li>
+      <li><b>12</b> <span lang="tr">Zirve</span><span lang="en">The summit</span></li>
+      <li><b>13</b> <span lang="tr">Bomba atölyesi</span><span lang="en">Bomb workshop</span></li>
+      <li><b>14</b> <span lang="tr">Mor dalga</span><span lang="en">Purple wave</span></li>
+      <li><b>15</b> <span lang="tr">Kaya bahçesi</span><span lang="en">Rock garden</span></li>
+      <li><b>16</b> <span lang="tr">Sade tahta</span><span lang="en">Plain board</span></li>
+      <li><b>17</b> <span lang="tr">Renk ustası</span><span lang="en">Color master</span></li>
+      <li><b>18</b> <span lang="tr">İkinci zirve</span><span lang="en">Second summit</span></li>
+      <li><b>19</b> <span lang="tr">Dar alan</span><span lang="en">Tight space</span></li>
+      <li><b>20</b> <span lang="tr">Taş ve renk</span><span lang="en">Stone and color</span></li>
+      <li><b>21</b> <span lang="tr">Zincirleme</span><span lang="en">Chain reaction</span></li>
+      <li><b>22</b> <span lang="tr">Pırıl pırıl</span><span lang="en">Squeaky clean</span></li>
+      <li><b>23</b> <span lang="tr">Taşın kalbi</span><span lang="en">Heart of stone</span></li>
+      <li><b>24</b> <span lang="tr">Üçüncü zirve</span><span lang="en">Third summit</span></li>
+      <li><b>25</b> <span lang="tr">Bulutların üstü</span><span lang="en">Above the clouds</span></li>
     </ul>
   </div>
 </dialog>
 
 <dialog id="themes" aria-labelledby="themes-title">
   <h2 class="ribbon" id="themes-title"><span lang="tr">TEMALAR</span><span lang="en">THEMES</span></h2>
-  <button class="btn square" type="button" data-close><span aria-hidden="true">×</span><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
+  <button class="btn square" type="button" data-close><i></i><i></i><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
   <div class="body">
     <p lang="tr">Birini seç, bu sayfa da değişsin. Oyunda yeni temalar yıldızla açılır; Neon, Buz ve Orman mağazadadır.</p><p lang="en">Pick one and this page changes too. In the game, stars unlock new themes; Neon, Ice and Forest are in the shop.</p>
     <div class="themes">
-      <button class="btn" type="button" data-pick="sky" aria-pressed="true"><img src="img/theme-sky.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">GÖK MAVİSİ</span><span lang="en">SKY BLUE</span></button>
-      <button class="btn" type="button" data-pick="ivory" aria-pressed="false"><img src="img/theme-ivory.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">FİLDİŞİ</span><span lang="en">IVORY</span></button>
-      <button class="btn" type="button" data-pick="lavender" aria-pressed="false"><img src="img/theme-lavender.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">LAVANTA</span><span lang="en">LAVENDER</span></button>
-      <button class="btn" type="button" data-pick="dark" aria-pressed="false"><img src="img/theme-dark.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">KOYU</span><span lang="en">DARK</span></button>
-      <button class="btn" type="button" data-pick="neon" aria-pressed="false"><img src="img/theme-neon.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">NEON</span><span lang="en">NEON</span></button>
-      <button class="btn" type="button" data-pick="ice" aria-pressed="false"><img src="img/theme-ice.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">BUZ</span><span lang="en">ICE</span></button>
-      <button class="btn" type="button" data-pick="forest" aria-pressed="false"><img src="img/theme-forest.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">ORMAN</span><span lang="en">FOREST</span></button>
+      <button class="btn" type="button" data-pick="sky" aria-pressed="true"><img src="img/theme-sky.webp" width="264" height="300" alt="" loading="lazy"><span><span lang="tr">GÖK MAVİSİ</span><span lang="en">SKY BLUE</span><small class="on"><span lang="tr">SEÇİLİ</span><span lang="en">CHOSEN</span></small><small class="off"><span lang="tr">SEÇ</span><span lang="en">CHOOSE</span></small></span></button>
+      <button class="btn" type="button" data-pick="ivory" aria-pressed="false"><img src="img/theme-ivory.webp" width="264" height="300" alt="" loading="lazy"><span><span lang="tr">FİLDİŞİ</span><span lang="en">IVORY</span><small class="on"><span lang="tr">SEÇİLİ</span><span lang="en">CHOSEN</span></small><small class="off"><span lang="tr">SEÇ</span><span lang="en">CHOOSE</span></small></span></button>
+      <button class="btn" type="button" data-pick="lavender" aria-pressed="false"><img src="img/theme-lavender.webp" width="264" height="300" alt="" loading="lazy"><span><span lang="tr">LAVANTA</span><span lang="en">LAVENDER</span><small class="on"><span lang="tr">SEÇİLİ</span><span lang="en">CHOSEN</span></small><small class="off"><span lang="tr">SEÇ</span><span lang="en">CHOOSE</span></small></span></button>
+      <button class="btn" type="button" data-pick="dark" aria-pressed="false"><img src="img/theme-dark.webp" width="264" height="300" alt="" loading="lazy"><span><span lang="tr">KOYU</span><span lang="en">DARK</span><small class="on"><span lang="tr">SEÇİLİ</span><span lang="en">CHOSEN</span></small><small class="off"><span lang="tr">SEÇ</span><span lang="en">CHOOSE</span></small></span></button>
+      <button class="btn" type="button" data-pick="neon" aria-pressed="false"><img src="img/theme-neon.webp" width="264" height="300" alt="" loading="lazy"><span><span lang="tr">NEON</span><span lang="en">NEON</span><small class="on"><span lang="tr">SEÇİLİ</span><span lang="en">CHOSEN</span></small><small class="off"><span lang="tr">SEÇ</span><span lang="en">CHOOSE</span></small></span></button>
+      <button class="btn" type="button" data-pick="ice" aria-pressed="false"><img src="img/theme-ice.webp" width="264" height="300" alt="" loading="lazy"><span><span lang="tr">BUZ</span><span lang="en">ICE</span><small class="on"><span lang="tr">SEÇİLİ</span><span lang="en">CHOSEN</span></small><small class="off"><span lang="tr">SEÇ</span><span lang="en">CHOOSE</span></small></span></button>
+      <button class="btn" type="button" data-pick="forest" aria-pressed="false"><img src="img/theme-forest.webp" width="264" height="300" alt="" loading="lazy"><span><span lang="tr">ORMAN</span><span lang="en">FOREST</span><small class="on"><span lang="tr">SEÇİLİ</span><span lang="en">CHOSEN</span></small><small class="off"><span lang="tr">SEÇ</span><span lang="en">CHOOSE</span></small></span></button>
     </div>
   </div>
 </dialog>
 
 <dialog id="how" aria-labelledby="how-title">
   <h2 class="ribbon" id="how-title"><span lang="tr">NASIL OYNANIR</span><span lang="en">HOW TO PLAY</span></h2>
-  <button class="btn square" type="button" data-close><span aria-hidden="true">×</span><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
+  <button class="btn square" type="button" data-close><i></i><i></i><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
   <div class="body">
     <ol class="how">
       <li><div class="art"><img class="big" src="img/finger.webp" width="220" height="260" alt="" loading="lazy"></div><div><h3 lang="tr">Kaydır</h3><h3 lang="en">Swipe</h3><p lang="tr">Bütün bloklar birlikte o yöne kayar.</p><p lang="en">Every block slides that way together.</p></div></li>
@@ -137,7 +138,7 @@
 
 <dialog id="help" aria-labelledby="help-title">
   <h2 class="ribbon" id="help-title"><span lang="tr">DESTEK</span><span lang="en">SUPPORT</span></h2>
-  <button class="btn square" type="button" data-close><span aria-hidden="true">×</span><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
+  <button class="btn square" type="button" data-close><i></i><i></i><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
   <div class="body">
     <div class="help">
     <p style="margin-bottom:16px;text-align:center" lang="tr">Hata, soru veya önerin için bize yaz. Telefonunun modelini de ekle.</p><p style="margin-bottom:16px;text-align:center" lang="en">Write to us with bugs, questions or ideas. Please add your phone model.</p>

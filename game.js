@@ -9,7 +9,7 @@ const number = n => n.toLocaleString(root.dataset.lang);
 const wait = ms => new Promise(done => setTimeout(done, ms));
 const col = p => p % SIZE, row = p => SIZE - 1 - Math.floor(p / SIZE);
 
-let game, pieces, best = 0, busy = false, queued = "", played = false;
+let game, pieces, best = 0, busy = false, queued = "", played = false, hintDir = "";
 
 /* Ses: kapalı başlar, dosyalar ilk açılışta iner. */
 const sound = { on: false, context: null, clips: {} };
@@ -194,8 +194,14 @@ function start() {
   game.board.forEach((cell, p) => { if (cell) place(p, cell); });
   $("over").hidden = true;
   status();
-  if (played || !hint || calm.matches) return;
-  const [dx, dy] = DIRS[hint];
+  hintDir = hint;
+  point();
+}
+
+function point() {
+  if (played || !hintDir || calm.matches || !board.offsetWidth) return;
+  const [dx, dy] = DIRS[hintDir];
+  $("finger").getAnimations().forEach(a => a.cancel());
   $("finger").animate([
     { transform: `translate(${-dx * 90}%, ${dy * 80}%)`, opacity: 0 },
     { transform: `translate(${-dx * 90}%, ${dy * 80}%)`, opacity: 1, offset: .2 },
@@ -224,24 +230,52 @@ board.addEventListener("keydown", e => {
 document.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("click", () => move(b.dataset.dir)));
 
 $("again").addEventListener("click", () => { start(); board.focus({ preventScroll: true }); });
+$("restart").addEventListener("click", () => { if (!busy) start(); });
 $("sound").addEventListener("click", toggleSound);
-$("play").addEventListener("click", () => {
-  $("game").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "nearest" });
-  board.focus({ preventScroll: true });
-});
 
 /* Pencereler */
-document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => $(b.dataset.open).showModal()));
-document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }));
+// Açılan her pencere ve telefondaki oyun ekranı geçmişe bir adım ekler; geri tuşu siteden çıkmaz, onu kapatır.
+const dialogs = document.querySelectorAll("dialog");
+const narrow = matchMedia("(max-width: 860px)");
+const view = () => history.state?.view || "";
+
+function sync() {
+  dialogs.forEach(d => { if (d.open && d.id !== view()) d.close(); });
+  const wanted = [...dialogs].find(d => d.id === view());
+  if (wanted && !wanted.open) wanted.showModal();
+  const playing = view() === "game", changed = playing !== (root.dataset.screen === "game");
+  root.dataset.screen = playing ? "game" : "menu";
+  if (!changed || !narrow.matches) return;
+  scrollTo(0, 0);
+  if (playing) { board.focus({ preventScroll: true }); point(); } else $("play").focus({ preventScroll: true });
+}
+
+function go(name) {
+  history.pushState({ view: name }, "");
+  sync();
+}
+
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => go(b.dataset.open)));
+dialogs.forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  d.addEventListener("close", () => { if (view() === d.id) history.back(); });
+});
+$("play").addEventListener("click", () => { if (narrow.matches) go("game"); else { board.focus({ preventScroll: true }); point(); } });
+$("menu").addEventListener("click", () => history.back());
+addEventListener("popstate", () => {
+  // Eski adımın adresi eski tema veya dili taşıyabilir; ekrandaki seçim geçerlidir.
+  setTheme(root.dataset.theme);
+  history.replaceState(history.state, "", "#" + root.dataset.lang);
+  sync();
+});
 
 /* Temalar */
 const themes = document.querySelectorAll("[data-pick]");
-themes.forEach(b => b.addEventListener("click", () => {
-  root.dataset.theme = b.dataset.pick;
-  themes.forEach(other => other.setAttribute("aria-pressed", other === b));
-  document.querySelector("meta[name=theme-color]").content = getComputedStyle(root).getPropertyValue("--back").trim();
-}));
+const mark = () => themes.forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === root.dataset.theme));
+themes.forEach(b => b.addEventListener("click", () => { setTheme(b.dataset.pick); mark(); }));
+mark();
 
 addEventListener("languagechange", status);
 $("cells").replaceChildren(...Array.from({ length: SIZE * SIZE }, () => document.createElement("i")));
 start();
+sync();
