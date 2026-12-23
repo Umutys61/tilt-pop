@@ -212,20 +212,26 @@ function point() {
 
 /* Girdi: kaydırma, ok tuşları, yön düğmeleri */
 const KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+// Telefondaki oyun ekranında kaydırma her yerden başlayabilir; sayfa değil bloklar oynar.
+const screen = document.querySelector(".screen");
 let grab = null;
-board.addEventListener("pointerdown", e => { if (e.isPrimary && !e.target.closest("#over")) { grab = [e.clientX, e.clientY]; board.setPointerCapture(e.pointerId); } });
-board.addEventListener("pointermove", e => {
+screen.addEventListener("pointerdown", e => {
+  if (!e.isPrimary || e.target.closest("button, #over") || !(board.contains(e.target) || root.dataset.screen === "game")) return;
+  grab = [e.clientX, e.clientY];
+  screen.setPointerCapture(e.pointerId);
+});
+screen.addEventListener("pointermove", e => {
   if (!grab || !e.isPrimary) return;
   const x = e.clientX - grab[0], y = e.clientY - grab[1];
   if (Math.max(Math.abs(x), Math.abs(y)) < 26) return;
   grab = null;
   move(Math.abs(x) > Math.abs(y) ? (x > 0 ? "right" : "left") : (y > 0 ? "down" : "up"));
 });
-for (const end of ["pointerup", "pointercancel"]) board.addEventListener(end, () => { grab = null; });
-board.addEventListener("keydown", e => {
-  if (!KEYS[e.key] || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+for (const end of ["pointerup", "pointercancel"]) screen.addEventListener(end, () => { grab = null; });
+document.addEventListener("keydown", e => {
+  if (!KEYS[e.key] || e.ctrlKey || e.altKey || e.metaKey || !board.offsetWidth || document.querySelector("dialog[open]")) return;
   e.preventDefault();
-  move(KEYS[e.key]);
+  if (!e.repeat) move(KEYS[e.key]);
 });
 document.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("click", () => move(b.dataset.dir)));
 

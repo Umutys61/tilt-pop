@@ -21,11 +21,11 @@
 </head>
 <body>
 <header class="hud">
-  <button class="btn blue square" type="button" id="menu"><i class="icon" style="--i:url(img/i-back.webp)" aria-hidden="true"></i><span class="sr" lang="tr">Ana menüye dön</span><span class="sr" lang="en">Back to menu</span></button>
+  <button class="btn blue square" type="button" id="menu"><i class="icon i-back" aria-hidden="true"></i><span class="sr" lang="tr">Ana menüye dön</span><span class="sr" lang="en">Back to menu</span></button>
   <span class="pill soon"><span lang="tr">Yakında Android'de</span><span lang="en">Coming soon to Android</span></span>
   <span class="space"></span>
-  <button class="btn blue square" type="button" id="sound" aria-pressed="false"><i class="icon" style="--i:url(img/i-sound.webp)" aria-hidden="true"></i><span class="sr" lang="tr">Ses</span><span class="sr" lang="en">Sound</span></button>
-  <button class="btn blue square lang-btn" type="button" data-switch><i class="icon" style="--i:url(img/i-globe.webp)" aria-hidden="true"></i><span lang="tr" translate="no">English</span><span lang="en">Türkçe</span></button>
+  <button class="btn blue square" type="button" id="sound" aria-pressed="false"><i class="icon i-sound" aria-hidden="true"></i><span class="sr" lang="tr">Ses</span><span class="sr" lang="en">Sound</span></button>
+  <button class="btn blue square lang-btn" type="button" data-switch><i class="icon i-globe" aria-hidden="true"></i><span lang="tr" translate="no">English</span><span lang="en">Türkçe</span></button>
 </header>
 
 <main class="screen">
@@ -33,12 +33,12 @@
     <h1><img src="img/logo.webp" width="720" height="616" alt="Tilt Pop" fetchpriority="high"></h1>
     <img class="blocks" src="img/blocks.webp" width="640" height="342" alt="">
     <p class="tag" lang="tr">Kaydır, eşleştir, patlat! Tek elle oynanan blok bulmacası.</p><p class="tag" lang="en">Swipe, match, pop! A block puzzle you play with one hand.</p>
-    <button class="btn gold" type="button" id="play"><i class="icon" style="--i:url(img/i-play.webp)" aria-hidden="true"></i><span><b><span lang="tr">OYNA</span><span lang="en">PLAY</span></b><small lang="tr">Sonsuz modu burada dene</small><small lang="en">Try endless mode right here</small></span></button>
+    <button class="btn gold" type="button" id="play"><i class="icon i-play" aria-hidden="true"></i><span><b><span lang="tr">OYNA</span><span lang="en">PLAY</span></b><small lang="tr">Sonsuz modu burada dene</small><small lang="en">Try endless mode right here</small></span></button>
     <div class="pair">
-      <button class="btn" type="button" data-open="levels"><i class="icon" style="--i:url(img/i-levels.webp)" aria-hidden="true"></i><span><span lang="tr">SEVİYELER</span><span lang="en">LEVELS</span><small lang="tr">300 seviye</small><small lang="en">300 levels</small></span></button>
-      <button class="btn" type="button" data-open="themes"><i class="icon" style="--i:url(img/i-palette.webp)" aria-hidden="true"></i><span><span lang="tr">TEMALAR</span><span lang="en">THEMES</span><small lang="tr">7 tema</small><small lang="en">7 themes</small></span></button>
-      <button class="btn blue" type="button" data-open="how"><i class="icon" style="--i:url(img/i-help.webp)" aria-hidden="true"></i><span><span lang="tr">NASIL OYNANIR</span><span lang="en">HOW TO PLAY</span></span></button>
-      <button class="btn blue" type="button" data-open="help"><i class="icon" style="--i:url(img/i-heart.webp)" aria-hidden="true"></i><span><span lang="tr">DESTEK</span><span lang="en">SUPPORT</span></span></button>
+      <button class="btn" type="button" data-open="levels"><i class="icon i-levels" aria-hidden="true"></i><span><span lang="tr">SEVİYELER</span><span lang="en">LEVELS</span><small lang="tr">300 seviye</small><small lang="en">300 levels</small></span></button>
+      <button class="btn" type="button" data-open="themes"><i class="icon i-palette" aria-hidden="true"></i><span><span lang="tr">TEMALAR</span><span lang="en">THEMES</span><small lang="tr">7 tema</small><small lang="en">7 themes</small></span></button>
+      <button class="btn blue" type="button" data-open="how"><i class="icon i-help" aria-hidden="true"></i><span><span lang="tr">NASIL OYNANIR</span><span lang="en">HOW TO PLAY</span></span></button>
+      <button class="btn blue" type="button" data-open="help"><i class="icon i-heart" aria-hidden="true"></i><span><span lang="tr">DESTEK</span><span lang="en">SUPPORT</span></span></button>
     </div>
   </section>
 
@@ -48,7 +48,7 @@
       <div class="card"><span lang="tr">SKOR</span><span lang="en">SCORE</span><output id="score">0</output></div>
       <div class="card"><span lang="tr">REKOR</span><span lang="en">BEST</span><output id="best">0</output></div>
     </div>
-    <div class="stage"><span class="pill"><span lang="tr">KADEME <span data-stage>1</span></span><span lang="en">STAGE <span data-stage>1</span></span></span><div class="bar"><i id="fill"></i></div><button class="btn" type="button" id="restart"><i class="icon" style="--i:url(img/i-retry.webp)" aria-hidden="true"></i><span class="sr" lang="tr">Yeniden başla</span><span class="sr" lang="en">Restart</span></button></div>
+    <div class="stage"><span class="pill"><span lang="tr">KADEME <span data-stage>1</span></span><span lang="en">STAGE <span data-stage>1</span></span></span><div class="bar"><i id="fill"></i></div><button class="btn" type="button" id="restart"><i class="icon i-retry" aria-hidden="true"></i><span class="sr" lang="tr">Yeniden başla</span><span class="sr" lang="en">Restart</span></button></div>
     <div class="board" id="board" tabindex="0" role="application" aria-describedby="keys">
       <div class="cells" id="cells" aria-hidden="true"></div>
       <div class="pieces" id="pieces" aria-hidden="true"></div>
@@ -57,13 +57,13 @@
         <p class="ribbon"><span lang="tr">OYUN BİTTİ</span><span lang="en">GAME OVER</span></p>
         <p lang="tr">Toplam skor</p><p lang="en">Total score</p>
         <output id="final">0</output>
-        <button class="btn gold" type="button" id="again"><i class="icon" style="--i:url(img/i-retry.webp)" aria-hidden="true"></i><span lang="tr">TEKRAR OYNA</span><span lang="en">PLAY AGAIN</span></button>
+        <button class="btn gold" type="button" id="again"><i class="icon i-retry" aria-hidden="true"></i><span lang="tr">TEKRAR OYNA</span><span lang="en">PLAY AGAIN</span></button>
       </div></div>
     </div>
     <div class="sr" id="keys"><span lang="tr">Ok tuşlarıyla veya tahtanın altındaki yön düğmeleriyle oyna.</span><span lang="en">Play with the arrow keys or the direction buttons below the board.</span></div>
     <div class="sr" id="say" aria-live="polite"></div>
     <div class="dock"><span lang="tr">SIRADAKİ</span><span lang="en">NEXT UP</span><div class="next" id="next" aria-hidden="true"></div>
-      <div class="pad"><button class="btn blue" type="button" data-dir="left"><i class="icon" style="--i:url(img/i-next.webp);rotate:180deg" aria-hidden="true"></i><span class="sr" lang="tr">Sola</span><span class="sr" lang="en">Left</span></button><button class="btn blue" type="button" data-dir="up"><i class="icon" style="--i:url(img/i-next.webp);rotate:-90deg" aria-hidden="true"></i><span class="sr" lang="tr">Yukarı</span><span class="sr" lang="en">Up</span></button><button class="btn blue" type="button" data-dir="down"><i class="icon" style="--i:url(img/i-next.webp);rotate:90deg" aria-hidden="true"></i><span class="sr" lang="tr">Aşağı</span><span class="sr" lang="en">Down</span></button><button class="btn blue" type="button" data-dir="right"><i class="icon" style="--i:url(img/i-next.webp);rotate:0deg" aria-hidden="true"></i><span class="sr" lang="tr">Sağa</span><span class="sr" lang="en">Right</span></button></div>
+      <div class="pad"><button class="btn blue" type="button" data-dir="left"><i class="icon i-next" style="rotate:180deg" aria-hidden="true"></i><span class="sr" lang="tr">Sola</span><span class="sr" lang="en">Left</span></button><button class="btn blue" type="button" data-dir="up"><i class="icon i-next" style="rotate:-90deg" aria-hidden="true"></i><span class="sr" lang="tr">Yukarı</span><span class="sr" lang="en">Up</span></button><button class="btn blue" type="button" data-dir="down"><i class="icon i-next" style="rotate:90deg" aria-hidden="true"></i><span class="sr" lang="tr">Aşağı</span><span class="sr" lang="en">Down</span></button><button class="btn blue" type="button" data-dir="right"><i class="icon i-next" style="rotate:0deg" aria-hidden="true"></i><span class="sr" lang="tr">Sağa</span><span class="sr" lang="en">Right</span></button></div>
     </div>
   </section>
 </main>

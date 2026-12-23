@@ -30,6 +30,23 @@
     else if (part) { show(part.lang); el.scrollIntoView(); }
   }
 
+  // Başlığa yumuşak kayar: yol uzadıkça süre uzar (0,6–1,3 sn). Okuyucu sayfaya dokunursa hemen bırakır.
+  function glide(el) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.scrollIntoView(); return; }
+    var from = scrollY, room = root.scrollHeight - innerHeight;
+    var to = Math.min(room, Math.max(0, from + el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop)));
+    var time = Math.min(1300, 600 + Math.abs(to - from) * .25), start = performance.now(), stop = new AbortController();
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (type) {
+      addEventListener(type, function () { stop.abort(); }, { passive: true, signal: stop.signal });
+    });
+    requestAnimationFrame(function step(now) {
+      if (stop.signal.aborted) return;
+      var t = Math.min(1, Math.max(0, now - start) / time), ease = t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+      scrollTo(0, from + (to - from) * ease);
+      if (t < 1) requestAnimationFrame(step); else stop.abort();
+    });
+  }
+
   window.setTheme = function (name) {
     root.dataset.theme = name;
     var url = new URL(location.href);
@@ -58,7 +75,8 @@
         var a = e.target.closest("a");
         if (!a) return;
         e.preventDefault();
-        if (location.hash === a.hash) follow(); else location.replace(a.hash);
+        history.replaceState(history.state, "", a.hash);
+        glide(document.getElementById(decodeURIComponent(a.hash.slice(1))));
       });
     });
 

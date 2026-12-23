@@ -46,6 +46,17 @@ html[data-lang="en"] body [lang="tr"]:not(.keep) { display: none; }
 .btn b { font-weight: 800; }
 .btn.square { width: 52px; height: 52px; padding: 0; border-radius: 16px; }
 .icon { flex: none; width: 26px; height: 26px; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+/* Adresler burada durur: sayfada yazılsa alt klasördeki sayfalarda yanlış yere bakardı. */
+.i-play { --i: url(img/i-play.webp); }
+.i-sound { --i: url(img/i-sound.webp); }
+.i-globe { --i: url(img/i-globe.webp); }
+.i-palette { --i: url(img/i-palette.webp); }
+.i-levels { --i: url(img/i-levels.webp); }
+.i-help { --i: url(img/i-help.webp); }
+.i-heart { --i: url(img/i-heart.webp); }
+.i-back { --i: url(img/i-back.webp); }
+.i-retry { --i: url(img/i-retry.webp); }
+.i-next { --i: url(img/i-next.webp); }
 
 .hud { display: flex; align-items: center; gap: 12px; width: min(1180px, 100%); margin: 0 auto; padding: 14px 20px 6px; }
 .hud .space { flex: 1; }
@@ -185,10 +196,11 @@ dialog > .btn.square i + i { rotate: -45deg; }
   .menu { align-content: center; }
   [data-screen="menu"] .play, [data-screen="game"] .menu, [data-screen="game"] .foot, [data-screen="game"] .soon { display: none; }
   [data-screen="game"] #menu { display: inline-flex; }
-  [data-screen="game"] .screen { min-height: calc(100dvh - 84px); }
+  [data-screen="game"] .screen { min-height: calc(100dvh - 84px); touch-action: none; }
+  html[data-screen="game"] { overscroll-behavior: none; }
   .menu h1 img { width: min(72vw, 34vh, 350px); }
   .menu .blocks { width: min(60vw, 25vh); }
-  .play { width: min(100%, 560px, max(280px, 100dvh - 310px)); gap: 14px; }
+  .play { width: min(100%, 560px, max(260px, 100dvh - 318px)); gap: 14px; }
   .legal { grid-template-columns: minmax(0, 1fr); }
   .toc { position: static; padding: 12px 12px 10px; }
   .toc summary { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; pointer-events: auto; cursor: pointer; }
