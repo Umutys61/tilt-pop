@@ -4,12 +4,12 @@
 /* Renkler oyunun tema dosyalarından (Art/Themes/<ad>/theme.json) alınır. */
 :root {
   --bg: url(img/bg-sky.webp); --back: #b1d2f8; --surface: #f5f8fe; --lip: #a9bfe6; --well: #17295f; --deep: #0e1c4e; --rim: #3565dc;
-  --text: #14265c; --muted: #3f5482; --link: #1f4db8; --accent: #3867d9; --accent-lip: #1c3f9c; --quiet: #d1def4; --shade: 20 38 92;
+  --text: #14265c; --muted: #3f5482; --link: #1f4db8; --accent: #3867d9; --accent-lip: #1c3f9c; --quiet: #d1def4; --shade: 20 38 92; --off: #d5293a;
 }
 [data-theme="ivory"] { --bg: url(img/bg-ivory.webp); --back: #f7e4c8; --surface: #fdf9f2; --lip: #dcc29d; --well: #47301f; --deep: #342114; --rim: #a86a3e; --text: #3c2616; --muted: #6b5139; --link: #8a4a1c; --accent: #9b6139; --accent-lip: #683a1c; --quiet: #ebdac0; --shade: 60 38 22; }
 [data-theme="lavender"] { --bg: url(img/bg-lavender.webp); --back: #d2c2f6; --surface: #f9f6fe; --lip: #bfa9ea; --well: #302066; --deep: #22154f; --rim: #7d52e0; --text: #2b1b5c; --muted: #5a4a8a; --link: #5b2fc0; --accent: #7448d8; --accent-lip: #4a289c; --quiet: #ddd1f7; --shade: 43 27 92; }
-[data-theme="dark"] { --bg: url(img/bg-dark.webp); --back: #15255b; --surface: #2c4190; --lip: #172559; --well: #111b45; --deep: #0a1130; --rim: #446fdf; --text: #f5f7ff; --muted: #c3d0fa; --link: #ffc04d; --accent: #446fdf; --accent-lip: #2547a0; --quiet: #1f2f68; --shade: 3 8 28; }
-[data-theme="neon"] { --bg: url(img/bg-neon.webp); --back: #280e4a; --surface: #3b1c73; --lip: #1b0b3d; --well: #1d0d42; --deep: #120630; --rim: #e13da2; --text: #fbf5ff; --muted: #d6c2f7; --link: #5ff0f2; --accent: #ce2e8f; --accent-lip: #851658; --quiet: #2a1457; --shade: 10 2 28; }
+[data-theme="dark"] { --bg: url(img/bg-dark.webp); --back: #15255b; --surface: #2c4190; --lip: #172559; --well: #111b45; --deep: #0a1130; --rim: #446fdf; --text: #f5f7ff; --muted: #c3d0fa; --link: #ffc04d; --accent: #446fdf; --accent-lip: #2547a0; --quiet: #1f2f68; --shade: 3 8 28; --off: #ff7d86; }
+[data-theme="neon"] { --bg: url(img/bg-neon.webp); --back: #280e4a; --surface: #3b1c73; --lip: #1b0b3d; --well: #1d0d42; --deep: #120630; --rim: #e13da2; --text: #fbf5ff; --muted: #d6c2f7; --link: #5ff0f2; --accent: #ce2e8f; --accent-lip: #851658; --quiet: #2a1457; --shade: 10 2 28; --off: #ff7d86; }
 [data-theme="ice"] { --bg: url(img/bg-ice.webp); --back: #c9ebf0; --surface: #f5fbfd; --lip: #a5cfd8; --well: #0d414f; --deep: #08303b; --rim: #1b96b0; --text: #0b3743; --muted: #35626e; --link: #0b667a; --accent: #137a90; --accent-lip: #095163; --quiet: #cfe9ee; --shade: 11 55 67; }
 [data-theme="forest"] { --bg: url(img/bg-forest.webp); --back: #c7e0b9; --surface: #f8fbf3; --lip: #b3cb9f; --well: #173c24; --deep: #0f2b19; --rim: #3b9254; --text: #16351f; --muted: #466349; --link: #226236; --accent: #317845; --accent-lip: #1b4f2b; --quiet: #d7e6c3; --shade: 22 53 31; }
 
@@ -63,7 +63,11 @@ html[data-lang="en"] body [lang="tr"]:not(.keep) { display: none; }
 .pill { white-space: nowrap; padding: 9px 18px; border-radius: 99px; background: var(--surface); box-shadow: 0 3px 0 var(--lip); font-size: .98rem; }
 .lang-btn { width: auto !important; padding: 0 14px !important; gap: 8px !important; }
 #sound { position: relative; }
-#sound[aria-pressed="false"]::after { content: ""; position: absolute; width: 34px; height: 4px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 2.5px var(--accent); rotate: 45deg; }
+/* Ses kapalı: soluk düğme, dalgasız hoparlör ve kırmızı çarpı. */
+#sound[aria-pressed="false"] { --face: var(--quiet); --edge: var(--lip); --ink: var(--muted); }
+#sound[aria-pressed="false"] .icon { clip-path: inset(0 43% 0 0); translate: -3px; }
+#sound[aria-pressed="false"]::before, #sound[aria-pressed="false"]::after { content: ""; position: absolute; left: 28px; top: 24px; width: 15px; height: 4px; border-radius: 4px; background: var(--off); rotate: 45deg; }
+#sound[aria-pressed="false"]::after { rotate: -45deg; }
 #menu { display: none; }
 
 /* Ana ekran */
