@@ -30,8 +30,11 @@ class Pcg32 {
 
 const at = (x, y) => y * SIZE + x;
 const inside = (x, y) => x >= 0 && y >= 0 && x < SIZE && y < SIZE;
-const block = color => ({ color, bomb: false });
-const isGray = cell => cell && cell.color < 0;
+const GRAY = -1, RAINBOW = -2;
+// charge: "" düz blok, "bomb" bomba, "row" ve "column" roketin sildiği yön.
+const block = (color, charge = "") => ({ color, charge });
+const isGray = cell => cell && cell.color === GRAY;
+const isRainbow = cell => cell && cell.color === RAINBOW;
 
 function stageFor(popped) {
   if (popped < 30) return { number: 1, colors: 3, batch: 2, gray: 0, from: 0, to: 30 };
@@ -76,24 +79,41 @@ function canMove(board, dir) {
   return false;
 }
 
+// Kümenin ilk hücresi her zaman renklidir; gökkuşağı komşu olduğu her rengin kümesine katılır.
 function clusters(board) {
-  const found = [], seen = new Array(SIZE * SIZE).fill(false);
+  const found = [], colored = new Array(SIZE * SIZE).fill(false);
   for (let start = 0; start < board.length; start++) {
-    if (!board[start] || isGray(board[start]) || seen[start]) continue;
-    const group = [start];
-    seen[start] = true;
+    if (!board[start] || board[start].color < 0 || colored[start]) continue;
+    const group = [start], rainbows = new Set();
+    colored[start] = true;
     for (let i = 0; i < group.length; i++) {
       const x = group[i] % SIZE, y = Math.floor(group[i] / SIZE);
       for (const [ox, oy] of AROUND) {
         const n = at(x + ox, y + oy);
-        if (!inside(x + ox, y + oy) || seen[n] || !board[n] || board[n].color !== board[start].color) continue;
-        seen[n] = true;
+        if (!inside(x + ox, y + oy) || !board[n]) continue;
+        if (isRainbow(board[n])) {
+          if (rainbows.has(n)) continue;
+          rainbows.add(n);
+        } else {
+          if (colored[n] || board[n].color !== board[start].color) continue;
+          colored[n] = true;
+        }
         group.push(n);
       }
     }
     if (group.length >= 3) found.push(group);
   }
   return found;
+}
+
+// Bomba çevresini, roket bütün satırını ya da sütununu tarar.
+function blastArea(origin, charge) {
+  const ox = origin % SIZE, oy = Math.floor(origin / SIZE), line = Array.from({ length: SIZE }, (_, i) => i);
+  if (charge === "row") return line.map(x => at(x, oy));
+  if (charge === "column") return line.map(y => at(ox, y));
+  const area = [];
+  for (let y = oy - 1; y <= oy + 1; y++) for (let x = ox - 1; x <= ox + 1; x++) if (inside(x, y)) area.push(at(x, y));
+  return area;
 }
 
 function openingBoard(random) {
@@ -120,6 +140,7 @@ export class Game {
     this.grayRandom = new Pcg32(seed, 2);
     this.bagRandom = new Pcg32(seed, 3);
     this.refillRandom = new Pcg32(seed, 4);
+    this.rainbowRandom = new Pcg32(seed, 5);
     this.bag = [];
     this.bagColors = 0;
     this.score = this.popped = 0;
@@ -170,40 +191,41 @@ export class Game {
       const groups = clusters(board);
       if (!groups.length) break;
       waves++;
-      const unit = 10 * (gift ? 1 : waves), wave = { type: "pop", chain: waves, gift, groups: [], gray: [], blasts: [], bombs: [] };
+      const unit = 10 * (gift ? 1 : waves), wave = { type: "pop", chain: waves, gift, groups: [], gray: [], blasts: [], born: [] };
       const queue = [], born = [];
       for (const group of groups) {
         const color = board[group[0]].color;
-        if (group.length >= 5) {
+        if (group.length >= 4) {
           let anchor = group[0];
           const depth = p => (p % SIZE) * dx + Math.floor(p / SIZE) * dy;
-          for (const p of group) if (depth(p) > depth(anchor)) anchor = p;
-          born.push({ at: anchor, cell: { color, bomb: true } });
+          for (const p of group) if (board[p]?.color === color && depth(p) > depth(anchor)) anchor = p;
+          born.push({ at: anchor, cell: block(color, group.length > 4 ? "bomb" : dx ? "row" : "column") });
         }
         const points = (group.length + (gift ? 0 : group.length - 3)) * unit;
         this.score += points;
-        this.popped += group.length;
-        for (const p of group) { if (board[p].bomb) queue.push(p); board[p] = null; }
-        wave.groups.push({ cells: group, color, points });
+        // İki kümenin paylaştığı gökkuşağı ilk kümeyle gider; ikisinde de puan getirir.
+        const cells = group.filter(p => board[p]);
+        this.popped += cells.length;
+        for (const p of cells) { if (board[p].charge) queue.push([p, board[p].charge]); board[p] = null; }
+        wave.groups.push({ cells, color, points });
       }
       for (const group of groups) for (const p of group) for (const [ox, oy] of AROUND) {
         const x = p % SIZE + ox, y = Math.floor(p / SIZE) + oy;
         if (inside(x, y) && isGray(board[at(x, y)])) { board[at(x, y)] = null; wave.gray.push(at(x, y)); }
       }
       while (queue.length) {
-        const origin = queue.shift(), cells = [];
-        for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
-          const x = origin % SIZE + ox, y = Math.floor(origin / SIZE) + oy, p = at(x, y);
-          if (!inside(x, y) || !board[p]) continue;
-          if (board[p].bomb) queue.push(p);
+        const [origin, charge] = queue.shift(), cells = [];
+        for (const p of blastArea(origin, charge)) {
+          if (!board[p]) continue;
+          if (board[p].charge) queue.push([p, board[p].charge]);
           if (!isGray(board[p])) this.popped++;
           this.score += unit;
           board[p] = null;
           cells.push(p);
         }
-        wave.blasts.push({ at: origin, cells, points: cells.length * unit });
+        wave.blasts.push({ at: origin, charge, cells, points: cells.length * unit });
       }
-      for (const b of born) { board[b.at] = b.cell; wave.bombs.push(b); }
+      for (const b of born) { board[b.at] = b.cell; wave.born.push(b); }
       events.push(wave);
       const moves = slide(board, dir);
       if (moves.length) events.push({ type: "slide", moves });
@@ -234,9 +256,10 @@ export class Game {
   }
 
   createBatch() {
-    const { batch, colors, gray } = this.stage;
+    const { batch, colors, gray, number } = this.stage;
     const grayAt = gray && this.grayRandom.int(100) < gray ? this.grayRandom.int(batch) : -1;
-    return Array.from({ length: batch }, (_, i) => i === grayAt ? block(-1) : block(this.draw(colors)));
+    const rainbowAt = number >= 4 && this.rainbowRandom.int(100) < 6 ? this.rainbowRandom.int(batch) : -1;
+    return Array.from({ length: batch }, (_, i) => block(i === grayAt ? GRAY : i === rainbowAt ? RAINBOW : this.draw(colors)));
   }
 
   draw(colors) {

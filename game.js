@@ -18,7 +18,7 @@ async function toggleSound() {
   $("sound").setAttribute("aria-pressed", sound.on);
   if (!sound.on || sound.context) return;
   sound.context = new AudioContext();
-  await Promise.all(["slide", "pop", "bomb", "over"].map(async name => {
+  await Promise.all(["slide", "pop", "bomb", "rocket", "over"].map(async name => {
     const data = await (await fetch(`sfx/${name}.wav`)).arrayBuffer();
     sound.clips[name] = await sound.context.decodeAudioData(data);
   }));
@@ -35,7 +35,7 @@ function hear(name, rate = 1) {
 
 /* Tahta */
 const spot = p => `translate(${col(p) * 100}%, ${row(p) * 100}%)`;
-const art = cell => cell.color < 0 ? "gray" : (cell.bomb ? "bomb" : "block") + cell.color;
+const art = cell => cell.color < 0 ? (cell.color < -1 ? "rainbow" : "gray") : (cell.charge || "block") + cell.color;
 
 function sprite(name, size) {
   const img = new Image(size, Math.round(size * 148 / 144));
@@ -107,6 +107,20 @@ function shake(x, y, duration = 170) {
   board.animate([{ transform: "none" }, { transform: `translate(${x}px,${y}px)`, offset: .3 }, { transform: `translate(${-x / 3}px,${-y / 3}px)`, offset: .65 }, { transform: "none" }], { duration, easing: "ease-out" });
 }
 
+// Roket: patladığı yerden satırın veya sütunun iki ucuna uzanan, tahtadan taşmayan ışık.
+function beam({ at, charge }) {
+  hear("rocket");
+  shake(charge === "row" ? 7 : 0, charge === "row" ? 0 : 7, 200);
+  if (calm.matches) return;
+  const light = document.createElement("i"), [x, y] = center([at]), row = charge === "row", axis = row ? "X" : "Y";
+  light.className = "beam " + charge;
+  light.style.transformOrigin = row ? x + "% 50%" : "50% " + y + "%";
+  drop(light, row ? 50 : x, row ? y : 50, [
+    { transform: `translate(-50%,-50%) scale${axis}(.05)`, opacity: 1 },
+    { transform: "translate(-50%,-50%)", opacity: 1, offset: .45 },
+    { transform: "translate(-50%,-50%)", opacity: 0 }], 360);
+}
+
 const show = {
   async slide({ moves }) {
     const longest = Math.max(...moves.map(m => Math.abs(col(m.from) - col(m.to)) + Math.abs(row(m.from) - row(m.to))), 0);
@@ -120,23 +134,25 @@ const show = {
     hear("slide");
     await wait(duration + 20);
   },
-  async pop({ chain, gift, groups, gray, blasts, bombs }) {
+  async pop({ chain, gift, groups, gray, blasts, born }) {
     hear("pop", 1 + .12 * (chain - 1));
     for (const g of groups) { g.cells.forEach(p => remove(p, g.color)); floatText("+" + g.points, g.cells); }
     gray.forEach(p => remove(p, -1));
     for (const b of blasts) {
-      const ring = document.createElement("i"), [x, y] = center([b.at]);
-      ring.className = "ring";
-      hear("bomb");
-      shake(5, 7, 240);
-      if (!calm.matches) drop(ring, x, y, [{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: "translate(-50%,-50%) scale(3.4)", opacity: 0 }], 380);
+      if (b.charge === "bomb") {
+        const ring = document.createElement("i"), [x, y] = center([b.at]);
+        ring.className = "ring";
+        hear("bomb");
+        shake(5, 7, 240);
+        if (!calm.matches) drop(ring, x, y, [{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: "translate(-50%,-50%) scale(3.4)", opacity: 0 }], 380);
+      } else beam(b);
       b.cells.forEach(p => remove(p, -1));
       if (b.points) floatText("+" + b.points, b.cells);
     }
     if (chain > 1 && !gift) floatText("×" + chain, [24], true);
     await wait(250);
-    if (bombs.length) {
-      bombs.forEach(b => place(b.at, b.cell, { transform: "scale(.2)", opacity: 0 }));
+    if (born.length) {
+      born.forEach(b => place(b.at, b.cell, { transform: "scale(.2)", opacity: 0 }));
       await wait(200);
     }
   },
