@@ -14,63 +14,149 @@
 <meta property="og:image" content="https://umutys61.github.io/tilt-pop/img/share.jpg">
 <link rel="icon" type="image/png" href="img/icon-180.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" as="font" type="font/woff" href="fonts/Outfit-ExtraBold.woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="site.js"></script>
+<script type="module" src="game.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" data-page href="./"><img src="img/icon-180.png" width="40" height="40" alt="">Tilt Pop</a>
-  <nav><a href="#how"><span lang="tr">Nasıl oynanır</span><span lang="en">How to play</span></a><a href="#game"><span lang="tr">Oyundan</span><span lang="en">The game</span></a><a href="#help"><span lang="tr">Destek</span><span lang="en">Support</span></a></nav>
-  <div class="langs"><a class="keep" lang="tr" href="#tr" aria-label="Türkçe">TR</a><a class="keep" lang="en" href="#en" aria-label="English">EN</a></div>
-</div></header>
-<main>
-<section class="hero"><div class="wrap">
-  <div>
-    <h1><img src="img/logo.webp" width="720" height="616" alt="Tilt Pop"></h1>
-    <p class="lead" lang="tr">Kaydır, eşleştir, patlat! Tek elle oynanan blok bulmacası.</p><p class="lead" lang="en">Swipe, match, pop! A block puzzle you play with one hand.</p>
-    <p class="soon" lang="tr">Yakında Android'de</p><p class="soon" lang="en">Coming soon to Android</p>
-  </div>
-  <div class="phones"><img class="back" lang="tr" src="img/menu-tr.webp" width="600" height="1067" alt="Tilt Pop ana menüsü"><img class="back" lang="en" src="img/menu-en.webp" width="600" height="1067" alt="Tilt Pop main menu"><img class="front" lang="tr" src="img/play-tr.webp" width="600" height="1067" alt="Sonsuz modda patlayan bloklar"><img class="front" lang="en" src="img/play-en.webp" width="600" height="1067" alt="Blocks popping in endless mode"></div>
-</div></section>
+<header class="hud">
+  <span class="pill"><span lang="tr">Yakında Android'de</span><span lang="en">Coming soon to Android</span></span>
+  <span class="space"></span>
+  <button class="btn blue square" type="button" id="sound" aria-pressed="false"><i class="icon" style="--i:url(img/i-sound.webp)" aria-hidden="true"></i><span class="sr" lang="tr">Ses</span><span class="sr" lang="en">Sound</span></button>
+  <button class="btn blue square lang-btn" type="button" data-switch><i class="icon" style="--i:url(img/i-globe.webp)" aria-hidden="true"></i><span lang="tr" translate="no">English</span><span lang="en">Türkçe</span></button>
+</header>
 
-<section class="band" id="how"><div class="wrap">
-  <h2 lang="tr">Bir hareket, bütün tahta</h2><h2 lang="en">One swipe moves the whole board</h2>
-  <ol class="steps">
-    <li><div class="board" aria-hidden="true"><i></i><i></i><i><img src="img/blue.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i><img src="img/red.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i><img src="img/red.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i><img src="img/red.webp" width="112" height="113" alt=""></i><i></i><i></i><i><img src="img/green.webp" width="112" height="113" alt=""></i><i></i><i><img src="img/amber.webp" width="112" height="113" alt=""></i><i></i><svg viewBox="0 0 120 40"><path d="M6 20h92M80 5l18 15-18 15" fill="none" stroke="#0e1c4e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20h92M80 5l18 15-18 15" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 lang="tr">Kaydır</h3><h3 lang="en">Swipe</h3><p lang="tr">Parmağını dört yönden birine kaydır. Bütün bloklar birlikte o yöne gider.</p><p lang="en">Swipe in any of the four directions. Every block slides that way together.</p></li>
-    <li><div class="board" aria-hidden="true"><i></i><i></i><i></i><i></i><i><img src="img/blue.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i></i><i class=hit><img src="img/red.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i></i><i class=hit><img src="img/red.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i></i><i class=hit><img src="img/red.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i><img src="img/green.webp" width="112" height="113" alt=""></i><i><img src="img/amber.webp" width="112" height="113" alt=""></i></div><h3 lang="tr">Eşleştir</h3><h3 lang="en">Match</h3><p lang="tr">Aynı renkten üç veya daha fazla blok yan yana gelince patlar.</p><p lang="en">Three or more blocks of the same color pop when they meet.</p></li>
-    <li><div class="board" aria-hidden="true"><i></i><i></i><i></i><i></i><i><img src="img/blue.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i></i><i><img class="bit" src="img/shard0.webp" width="64" height="64" alt=""></i><i><img src="img/amber.webp" width="112" height="113" alt=""></i><i></i><i></i><i></i><i><img class="bit" src="img/shard1.webp" width="64" height="64" alt=""></i><i></i><i></i><i></i><i></i><i><img class="bit" src="img/shard0.webp" width="64" height="64" alt=""></i><i></i><i></i><i></i><i><img src="img/green.webp" width="112" height="113" alt=""></i><i><img src="img/amber.webp" width="112" height="113" alt=""></i></div><h3 lang="tr">Patlat</h3><h3 lang="en">Pop</h3><p lang="tr">Kalanlar yeniden kayar, karşı kenardan yeni bloklar gelir. Zincir kur, tahtayı doldurma.</p><p lang="en">The rest slide again and new blocks arrive from the opposite edge. Build chains and keep the board clear.</p></li>
-  </ol>
-</div></section>
+<main class="screen">
+  <section class="menu">
+    <h1><img src="img/logo.webp" width="720" height="616" alt="Tilt Pop" fetchpriority="high"></h1>
+    <img class="blocks" src="img/blocks.webp" width="640" height="342" alt="">
+    <p class="tag" lang="tr">Kaydır, eşleştir, patlat! Tek elle oynanan blok bulmacası.</p><p class="tag" lang="en">Swipe, match, pop! A block puzzle you play with one hand.</p>
+    <button class="btn gold" type="button" id="play"><i class="icon" style="--i:url(img/i-play.webp)" aria-hidden="true"></i><span><b><span lang="tr">OYNA</span><span lang="en">PLAY</span></b><small lang="tr">Sonsuz modu burada dene</small><small lang="en">Try endless mode right here</small></span></button>
+    <div class="pair">
+      <button class="btn" type="button" data-open="levels"><i class="icon" style="--i:url(img/i-levels.webp)" aria-hidden="true"></i><span><span lang="tr">SEVİYELER</span><span lang="en">LEVELS</span><small lang="tr">300 seviye</small><small lang="en">300 levels</small></span></button>
+      <button class="btn" type="button" data-open="themes"><i class="icon" style="--i:url(img/i-palette.webp)" aria-hidden="true"></i><span><span lang="tr">TEMALAR</span><span lang="en">THEMES</span><small lang="tr">7 tema</small><small lang="en">7 themes</small></span></button>
+      <button class="btn blue" type="button" data-open="how"><i class="icon" style="--i:url(img/i-help.webp)" aria-hidden="true"></i><span><span lang="tr">NASIL OYNANIR</span><span lang="en">HOW TO PLAY</span></span></button>
+      <button class="btn blue" type="button" data-open="help"><i class="icon" style="--i:url(img/i-heart.webp)" aria-hidden="true"></i><span><span lang="tr">DESTEK</span><span lang="en">SUPPORT</span></span></button>
+    </div>
+  </section>
 
-<section class="band shots" id="game"><div class="wrap">
-  <h2 lang="tr">Kısa molaya da uzun akşama da uyar</h2><h2 lang="en">Fits a short break or a long evening</h2>
-  <ul>
-    <li><img lang="tr" src="img/map-tr.webp" width="600" height="1067" alt="Bölüm haritası" loading="lazy"><img lang="en" src="img/map-en.webp" width="600" height="1067" alt="Chapter map" loading="lazy"><h3 lang="tr">300 seviye</h3><h3 lang="en">300 levels</h3><p lang="tr">25 bölümlük yolda ilerledikçe renk hedefleri, gri bloklar, bombalar ve daha büyük tahtalar gelir.</p><p lang="en">Color goals, gray blocks, bombs and bigger boards appear along a path of 25 chapters.</p></li>
-    <li><img lang="tr" src="img/level-tr.webp" width="600" height="1067" alt="Bir seviye" loading="lazy"><img lang="en" src="img/level-en.webp" width="600" height="1067" alt="A level" loading="lazy"><h3 lang="tr">Üç yıldız</h3><h3 lang="en">Three stars</h3><p lang="tr">Hedefi az hamlede tamamla. Takılırsan hamleni geri al veya ipucu iste.</p><p lang="en">Reach the goal in few moves. If you get stuck, undo or ask for a hint.</p></li>
-    <li><img lang="tr" src="img/menu-tr.webp" width="600" height="1067" alt="Ana menü" loading="lazy"><img lang="en" src="img/menu-en.webp" width="600" height="1067" alt="Main menu" loading="lazy"><h3 lang="tr">Günlük ve sonsuz</h3><h3 lang="en">Daily and endless</h3><p lang="tr">Her gün yeni bir bulmaca çöz ya da sonsuz modda rekorunu kır.</p><p lang="en">Solve a new puzzle every day, or beat your record in endless mode.</p></li>
-    <li><img lang="tr" src="img/themes-tr.webp" width="600" height="1067" alt="Tema seçimi" loading="lazy"><img lang="en" src="img/themes-en.webp" width="600" height="1067" alt="Theme picker" loading="lazy"><h3 lang="tr">Yedi tema</h3><h3 lang="en">Seven themes</h3><p lang="tr">Yıldız topladıkça yeni temalar açılır. Neon, Buz ve Orman mağazada.</p><p lang="en">Collect stars to unlock themes. Neon, Ice and Forest are in the shop.</p></li>
-  </ul>
-</div></section>
-
-<section class="band help" id="help"><div class="wrap">
-  <div>
-    <h2 lang="tr">Bir sorun mu var?</h2><h2 lang="en">Need a hand?</h2>
-    <p class="intro" lang="tr">Hata bildirmek, soru sormak veya öneri göndermek için bize yaz. Telefonunun modelini eklersen sorunu daha çabuk buluruz.</p><p class="intro" lang="en">Write to us to report a bug, ask a question or suggest something. Add your phone model and we can find the problem faster.</p>
-    <a class="mail" href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a>
-  </div>
-  <dl>
-    <dt lang="tr">Hesap gerekiyor mu?</dt><dt lang="en">Do I need an account?</dt><dd lang="tr">Hayır. İlerlemen telefonunda saklanır.</dd><dd lang="en">No. Your progress is kept on your phone.</dd>
-    <dt lang="tr">İnternet yokken oynanır mı?</dt><dt lang="en">Can I play offline?</dt><dd lang="tr">Evet, seviyeler internet olmadan da oynanır.</dd><dd lang="en">Yes, the levels work without a connection.</dd>
-    <dt lang="tr">Ücretsiz mi?</dt><dt lang="en">Is it free?</dt><dd lang="tr">Evet. Oyunda reklam ve isteğe bağlı satın almalar vardır. Bütün seviyeler satın almadan oynanır.</dd><dd lang="en">Yes. The game has ads and optional purchases. Every level can be played without buying anything.</dd>
-    <dt lang="tr">Renkleri ayırt etmek zor olur mu?</dt><dt lang="en">What if I find colors hard to tell apart?</dt><dd lang="tr">Her rengin kendi şekli de vardır: daire, üçgen, kare, baklava ve yıldız.</dd><dd lang="en">Each color also has its own shape: circle, triangle, square, diamond and star.</dd>
-  </dl>
-</div></section>
+  <section class="play" id="game">
+    <h2 class="sr" lang="tr">Tilt Pop sonsuz mod</h2><h2 class="sr" lang="en">Tilt Pop endless mode</h2>
+    <div class="cards">
+      <div class="card"><span lang="tr">SKOR</span><span lang="en">SCORE</span><output id="score">0</output></div>
+      <div class="card"><span lang="tr">REKOR</span><span lang="en">BEST</span><output id="best">0</output></div>
+    </div>
+    <div class="stage"><span class="pill"><span lang="tr">KADEME <span data-stage>1</span></span><span lang="en">STAGE <span data-stage>1</span></span></span><div class="bar"><i id="fill"></i></div></div>
+    <div class="board" id="board" tabindex="0" role="application" aria-describedby="keys">
+      <div class="cells" id="cells" aria-hidden="true"></div>
+      <div class="pieces" id="pieces" aria-hidden="true"></div>
+      <img class="finger" id="finger" src="img/finger.webp" width="220" height="260" alt="">
+      <div class="over" id="over" hidden><div>
+        <p class="ribbon"><span lang="tr">OYUN BİTTİ</span><span lang="en">GAME OVER</span></p>
+        <p lang="tr">Toplam skor</p><p lang="en">Total score</p>
+        <output id="final">0</output>
+        <button class="btn gold" type="button" id="again"><i class="icon" style="--i:url(img/i-retry.webp)" aria-hidden="true"></i><span lang="tr">TEKRAR OYNA</span><span lang="en">PLAY AGAIN</span></button>
+      </div></div>
+    </div>
+    <div class="sr" id="keys"><span lang="tr">Ok tuşlarıyla veya tahtanın altındaki yön düğmeleriyle oyna.</span><span lang="en">Play with the arrow keys or the direction buttons below the board.</span></div>
+    <div class="sr" id="say" aria-live="polite"></div>
+    <div class="dock"><span lang="tr">SIRADAKİ</span><span lang="en">NEXT UP</span><div class="next" id="next" aria-hidden="true"></div>
+      <div class="pad"><button class="btn blue" type="button" data-dir="left"><i class="icon" style="--i:url(img/i-next.webp);rotate:180deg" aria-hidden="true"></i><span class="sr" lang="tr">Sola</span><span class="sr" lang="en">Left</span></button><button class="btn blue" type="button" data-dir="up"><i class="icon" style="--i:url(img/i-next.webp);rotate:-90deg" aria-hidden="true"></i><span class="sr" lang="tr">Yukarı</span><span class="sr" lang="en">Up</span></button><button class="btn blue" type="button" data-dir="down"><i class="icon" style="--i:url(img/i-next.webp);rotate:90deg" aria-hidden="true"></i><span class="sr" lang="tr">Aşağı</span><span class="sr" lang="en">Down</span></button><button class="btn blue" type="button" data-dir="right"><i class="icon" style="--i:url(img/i-next.webp);rotate:0deg" aria-hidden="true"></i><span class="sr" lang="tr">Sağa</span><span class="sr" lang="en">Right</span></button></div>
+    </div>
+  </section>
 </main>
-<footer class="foot"><div class="wrap">
-  <p>© 2026 Umutys</p>
+
+<dialog id="levels" aria-labelledby="levels-title">
+  <h2 class="ribbon" id="levels-title"><span lang="tr">SEVİYELER</span><span lang="en">LEVELS</span></h2>
+  <button class="btn square" type="button" data-close><span aria-hidden="true">×</span><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
+  <div class="body">
+    <p lang="tr">25 bölüm, 300 seviye. İlk altı bölüm sana birer yeni şey gösterir, sonra yol zirvelere çıkar.</p><p lang="en">25 chapters, 300 levels. The first six each show you something new, then the path climbs to the summits.</p>
+    <ul class="first">
+      <li><img src="img/block0.webp" width="144" height="148" alt="" loading="lazy"><span lang="tr">Başlangıç</span><span lang="en">Getting started</span></li>
+      <li><img src="img/star.webp" width="96" height="96" alt="" loading="lazy"><span lang="tr">Renk hedefi</span><span lang="en">Color goals</span></li>
+      <li><img src="img/gray.webp" width="144" height="148" alt="" loading="lazy"><span lang="tr">Gri blok</span><span lang="en">Gray blocks</span></li>
+      <li><img src="img/bomb1.webp" width="144" height="148" alt="" loading="lazy"><span lang="tr">Bomba</span><span lang="en">Bombs</span></li>
+      <li><img src="img/block4.webp" width="144" height="148" alt="" loading="lazy"><span lang="tr">Beşinci renk</span><span lang="en">Fifth color</span></li>
+      <li><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span lang="tr">Büyük tahta</span><span lang="en">Big board</span></li>
+    </ul>
+    <ul class="rest">
+      <li><span lang="tr">Nefes molası</span><span lang="en">Breather</span></li>
+      <li><span lang="tr">Taş ocağı</span><span lang="en">The quarry</span></li>
+      <li><span lang="tr">Renk avı</span><span lang="en">Color hunt</span></li>
+      <li><span lang="tr">Fitil</span><span lang="en">Short fuse</span></li>
+      <li><span lang="tr">Büyük temizlik</span><span lang="en">Big cleanup</span></li>
+      <li><span lang="tr">Zirve</span><span lang="en">The summit</span></li>
+      <li><span lang="tr">Bomba atölyesi</span><span lang="en">Bomb workshop</span></li>
+      <li><span lang="tr">Mor dalga</span><span lang="en">Purple wave</span></li>
+      <li><span lang="tr">Kaya bahçesi</span><span lang="en">Rock garden</span></li>
+      <li><span lang="tr">Sade tahta</span><span lang="en">Plain board</span></li>
+      <li><span lang="tr">Renk ustası</span><span lang="en">Color master</span></li>
+      <li><span lang="tr">İkinci zirve</span><span lang="en">Second summit</span></li>
+      <li><span lang="tr">Dar alan</span><span lang="en">Tight space</span></li>
+      <li><span lang="tr">Taş ve renk</span><span lang="en">Stone and color</span></li>
+      <li><span lang="tr">Zincirleme</span><span lang="en">Chain reaction</span></li>
+      <li><span lang="tr">Pırıl pırıl</span><span lang="en">Squeaky clean</span></li>
+      <li><span lang="tr">Taşın kalbi</span><span lang="en">Heart of stone</span></li>
+      <li><span lang="tr">Üçüncü zirve</span><span lang="en">Third summit</span></li>
+      <li><span lang="tr">Bulutların üstü</span><span lang="en">Above the clouds</span></li>
+    </ul>
+  </div>
+</dialog>
+
+<dialog id="themes" aria-labelledby="themes-title">
+  <h2 class="ribbon" id="themes-title"><span lang="tr">TEMALAR</span><span lang="en">THEMES</span></h2>
+  <button class="btn square" type="button" data-close><span aria-hidden="true">×</span><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
+  <div class="body">
+    <p lang="tr">Birini seç, bu sayfa da değişsin. Oyunda yeni temalar yıldızla açılır; Neon, Buz ve Orman mağazadadır.</p><p lang="en">Pick one and this page changes too. In the game, stars unlock new themes; Neon, Ice and Forest are in the shop.</p>
+    <div class="themes">
+      <button class="btn" type="button" data-pick="sky" aria-pressed="true"><img src="img/theme-sky.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">GÖK MAVİSİ</span><span lang="en">SKY BLUE</span></button>
+      <button class="btn" type="button" data-pick="ivory" aria-pressed="false"><img src="img/theme-ivory.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">FİLDİŞİ</span><span lang="en">IVORY</span></button>
+      <button class="btn" type="button" data-pick="lavender" aria-pressed="false"><img src="img/theme-lavender.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">LAVANTA</span><span lang="en">LAVENDER</span></button>
+      <button class="btn" type="button" data-pick="dark" aria-pressed="false"><img src="img/theme-dark.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">KOYU</span><span lang="en">DARK</span></button>
+      <button class="btn" type="button" data-pick="neon" aria-pressed="false"><img src="img/theme-neon.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">NEON</span><span lang="en">NEON</span></button>
+      <button class="btn" type="button" data-pick="ice" aria-pressed="false"><img src="img/theme-ice.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">BUZ</span><span lang="en">ICE</span></button>
+      <button class="btn" type="button" data-pick="forest" aria-pressed="false"><img src="img/theme-forest.webp" width="264" height="300" alt="" loading="lazy"><span lang="tr">ORMAN</span><span lang="en">FOREST</span></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="how" aria-labelledby="how-title">
+  <h2 class="ribbon" id="how-title"><span lang="tr">NASIL OYNANIR</span><span lang="en">HOW TO PLAY</span></h2>
+  <button class="btn square" type="button" data-close><span aria-hidden="true">×</span><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
+  <div class="body">
+    <ol class="how">
+      <li><div class="art"><img class="big" src="img/finger.webp" width="220" height="260" alt="" loading="lazy"></div><div><h3 lang="tr">Kaydır</h3><h3 lang="en">Swipe</h3><p lang="tr">Bütün bloklar birlikte o yöne kayar.</p><p lang="en">Every block slides that way together.</p></div></li>
+      <li><div class="art"><img src="img/block0.webp" width="144" height="148" alt="" loading="lazy"><img src="img/block0.webp" width="144" height="148" alt="" loading="lazy"><img src="img/block0.webp" width="144" height="148" alt="" loading="lazy"></div><div><h3 lang="tr">Üçle ve patlat</h3><h3 lang="en">Match three</h3><p lang="tr">Aynı renkten üç blok birleşince patlar. Kalanlar yeniden kayar ve zincir kurulur.</p><p lang="en">Three blocks of one color pop when they meet. The rest slide again and chains build up.</p></div></li>
+      <li><div class="art"><img class="big" src="img/bomb1.webp" width="144" height="148" alt="" loading="lazy"></div><div><h3 lang="tr">Beşle, bomba kazan</h3><h3 lang="en">Match five for a bomb</h3><p lang="tr">Bomba kendi renginden bir grupla patlayınca çevresini de temizler.</p><p lang="en">A bomb goes off with its own color and clears the blocks around it.</p></div></li>
+      <li><div class="art"><img class="big" src="img/gray.webp" width="144" height="148" alt="" loading="lazy"></div><div><h3 lang="tr">Grileri kır</h3><h3 lang="en">Break the grays</h3><p lang="tr">Gri blokların rengi yoktur. Yanlarında bir grup patlat.</p><p lang="en">Gray blocks have no color. Pop a group next to them.</p></div></li>
+      <li><div class="art"><img src="img/block2.webp" width="144" height="148" alt="" loading="lazy"><img src="img/block3.webp" width="144" height="148" alt="" loading="lazy"><img src="img/block1.webp" width="144" height="148" alt="" loading="lazy"></div><div><h3 lang="tr">Tahtayı doldurma</h3><h3 lang="en">Keep the board clear</h3><p lang="tr">Her hamleden sonra karşı kenardan yeni bloklar girer. Yer kalmazsa oyun biter.</p><p lang="en">New blocks enter from the opposite edge after every move. With no room left, the game ends.</p></div></li>
+    </ol>
+  </div>
+</dialog>
+
+<dialog id="help" aria-labelledby="help-title">
+  <h2 class="ribbon" id="help-title"><span lang="tr">DESTEK</span><span lang="en">SUPPORT</span></h2>
+  <button class="btn square" type="button" data-close><span aria-hidden="true">×</span><span class="sr" lang="tr">Kapat</span><span class="sr" lang="en">Close</span></button>
+  <div class="body">
+    <div class="help">
+    <p style="margin-bottom:16px;text-align:center" lang="tr">Hata, soru veya önerin için bize yaz. Telefonunun modelini de ekle.</p><p style="margin-bottom:16px;text-align:center" lang="en">Write to us with bugs, questions or ideas. Please add your phone model.</p>
+    <a class="btn gold" href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a>
+    <dl>
+      <dt lang="tr">Hesap gerekiyor mu?</dt><dt lang="en">Do I need an account?</dt><dd lang="tr">Hayır. İlerlemen telefonunda saklanır.</dd><dd lang="en">No. Your progress is kept on your phone.</dd>
+      <dt lang="tr">İnternet yokken oynanır mı?</dt><dt lang="en">Can I play offline?</dt><dd lang="tr">Evet, seviyeler internet olmadan da oynanır.</dd><dd lang="en">Yes, the levels work without a connection.</dd>
+      <dt lang="tr">Ücretsiz mi?</dt><dt lang="en">Is it free?</dt><dd lang="tr">Evet. Oyunda reklam ve isteğe bağlı satın almalar vardır. Bütün seviyeler satın almadan oynanır.</dd><dd lang="en">Yes. The game has ads and optional purchases. Every level can be played without buying anything.</dd>
+      <dt lang="tr">Renkleri ayırt etmek zor olur mu?</dt><dt lang="en">What if I find colors hard to tell apart?</dt><dd lang="tr">Her rengin kendi şekli de vardır: daire, üçgen, kare, baklava ve yıldız.</dd><dd lang="en">Each color also has its own shape: circle, triangle, square, diamond and star.</dd>
+    </dl>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
   <a data-page href="privacy/"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a>
   <a data-page href="terms/"><span lang="tr">Kullanım koşulları</span><span lang="en">Terms of use</span></a>
   <a href="mailto:umutys.games@gmail.com">umutys.games@gmail.com</a>
-</div></footer>
+  <span>© 2026 Umutys</span>
+</footer>
 </body>
 </html>
